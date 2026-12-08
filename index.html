@@ -50,6 +50,13 @@
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
       Registrar medición
     </button>
+    <div class="quick">
+      <button class="btn btn-ghost" data-open-entry="c">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M12 12h9"/></svg>Comida</button>
+      <button class="btn btn-ghost" data-open-entry="m">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-45 12 12)"/><path d="m8.5 8.5 7 7"/></svg>Medicina</button>
+    </div>
+    <div class="card" id="planCard"></div>
     <div class="stats" id="stats"></div>
     <div class="card" id="tirCard">
       <div class="card-h"><h2>Tiempo en tu meta · 30 días</h2><span class="muted small" id="tirN"></span></div>
@@ -72,10 +79,12 @@
         <span><i class="sw" style="background:var(--ok)"></i>En rango</span>
         <span><i class="sw" style="background:var(--high)"></i>Alto</span>
         <span><i class="sw" style="background:var(--low)"></i>Bajo</span>
+        <span><i class="sw mk-meal"></i>Comida</span>
+        <span><i class="sw mk-dose"></i>Medicina</span>
       </div>
     </div>
     <div class="card">
-      <h2>Mediciones de hoy</h2>
+      <div class="card-h"><h2>Tu día</h2><span class="muted small" id="todaySub"></span></div>
       <ul class="list" id="todayList"></ul>
     </div>
     <div id="featuredAlly"></div>
@@ -136,10 +145,11 @@
       </div>
       <div style="overflow-x:auto;margin-top:12px"><table class="moment-table" id="momentTable"></table></div>
     </div>
+    <div class="card" id="insightCard"></div>
     <div class="card">
-      <div class="card-h"><h2>Todas las mediciones</h2></div>
+      <div class="card-h"><h2>Todo tu registro</h2></div>
       <div class="field" style="margin-bottom:10px">
-        <label for="histFilter" class="sr">Filtrar por momento</label>
+        <label for="histFilter" class="sr">Filtrar el registro</label>
         <select class="input" id="histFilter"></select>
       </div>
       <div id="historyList"></div>
@@ -185,9 +195,36 @@
       </div>
       <span class="hint muted small" id="goalUnit"></span>
     </div>
+    <div class="card stack" id="medicinas">
+      <h2 style="margin:0">Mis medicinas e insulina</h2>
+      <p class="muted small" style="margin:0">Agrégalas con su horario. Así aparecen en “Pendientes de hoy” y las marcas como tomadas con un toque.</p>
+      <ul class="list" id="medList"></ul>
+      <div id="medFormBox"></div>
+      <button class="btn btn-ghost" id="addMedBtn">+ Agregar medicina o insulina</button>
+    </div>
+    <div class="card stack" id="recordatorios">
+      <h2 style="margin:0">Recordatorios para medirte</h2>
+      <p class="muted small" style="margin:0">Elige a qué horas quieres medirte. Aparecen en “Pendientes de hoy”.</p>
+      <ul class="list" id="remList"></ul>
+      <div class="grid2">
+        <div class="field"><label for="remTime">Hora</label><input class="input" id="remTime" type="time" value="07:00"></div>
+        <div class="field"><label for="remMoment">Momento</label><select class="input" id="remMoment"></select></div>
+      </div>
+      <button class="btn btn-ghost" id="addRem">+ Agregar recordatorio</button>
+      <button class="btn btn-ghost btn-sm" id="remPreset" hidden>Usar horarios sugeridos (ayunas, después de comer y antes de dormir)</button>
+      <div class="switch">
+        <div><div class="lab" style="font-weight:700" id="notifyLab">Avisos en este teléfono</div><div class="hint muted small">Te avisa cuando toca medirte o tomar tu medicina.</div></div>
+        <button class="toggle" id="setNotify" role="switch" aria-checked="false" aria-labelledby="notifyLab"></button>
+      </div>
+      <p class="muted small" id="notifyMsg" style="margin:0" aria-live="polite"></p>
+      <button class="btn btn-ghost" id="icsBtn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        Poner alarmas en mi calendario</button>
+      <p class="hint muted small" style="margin:0">Los avisos del navegador llegan mejor con la app instalada y abierta hace poco. Para alarmas que suenen siempre, agrégalas a tu calendario: se repiten cada día.</p>
+    </div>
     <div class="card stack">
       <h2 style="margin:0">Para tu médico</h2>
-      <p class="muted small" style="margin:0">Lleva tus números a la consulta. El reporte trae promedios, tiempo en meta, A1c estimada, gráfica y tus últimas mediciones.</p>
+      <p class="muted small" style="margin:0">Lleva tus números a la consulta. El reporte trae promedios, tiempo en meta, A1c estimada, gráfica, tus medicinas, carbohidratos y tus últimas mediciones.</p>
       <button class="btn btn-primary" id="printReport">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2M6 14h12v7H6z"/></svg>
         Imprimir o guardar PDF
@@ -198,7 +235,7 @@
     </div>
     <div class="card stack">
       <h2 style="margin:0">Respaldo</h2>
-      <p class="muted small" style="margin:0" id="backupInfo">Tus mediciones se guardan solo en este dispositivo. Descarga un respaldo de vez en cuando, y úsalo para pasar tus datos a otro teléfono o computadora.</p>
+      <p class="muted small" style="margin:0" id="backupInfo">Tu registro (mediciones, comidas, medicinas y recordatorios) se guarda solo en este dispositivo. Descarga un respaldo de vez en cuando, y úsalo para pasar tus datos a otro teléfono o computadora.</p>
       <div class="grid2">
         <button class="btn btn-ghost" id="backupBtn">Descargar respaldo</button>
         <button class="btn btn-ghost" id="restoreBtn">Cargar respaldo</button>
@@ -210,7 +247,7 @@
       <h2 style="margin:0">Borrar datos</h2>
       <p class="muted small" style="margin:0">Nadie más ve tus mediciones: no salen de este dispositivo.</p>
       <div id="wipeBox">
-        <button class="btn btn-danger btn-sm" id="wipeBtn">Borrar todas mis mediciones</button>
+        <button class="btn btn-danger btn-sm" id="wipeBtn">Borrar todo mi registro</button>
       </div>
     </div>
   </section>
@@ -242,31 +279,80 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
     </div>
-    <div>
-      <label for="entryValue" class="muted small" style="display:block;text-align:center;margin-bottom:8px;font-weight:700">¿Cuánto marcó tu glucómetro?</label>
-      <div class="big-entry">
-        <button type="button" class="step" data-step="-1" aria-label="Restar">−</button>
-        <input id="entryValue" type="number" inputmode="decimal" step="any" placeholder="0" autocomplete="off">
-        <button type="button" class="step" data-step="1" aria-label="Sumar">+</button>
+    <div class="seg seg3" id="entryType" role="group" aria-label="¿Qué vas a registrar?">
+      <button type="button" data-type="g" aria-pressed="true">Glucosa</button>
+      <button type="button" data-type="c" aria-pressed="false">Comida</button>
+      <button type="button" data-type="m" aria-pressed="false">Medicina</button>
+    </div>
+    <div class="stack" data-panel="g">
+      <div>
+        <label for="entryValue" class="muted small" style="display:block;text-align:center;margin-bottom:8px;font-weight:700">¿Cuánto marcó tu glucómetro?</label>
+        <div class="big-entry">
+          <button type="button" class="step" data-step="-1" aria-label="Restar">−</button>
+          <input id="entryValue" type="number" inputmode="decimal" step="any" placeholder="0" autocomplete="off">
+          <button type="button" class="step" data-step="1" aria-label="Sumar">+</button>
+        </div>
+        <div class="entry-unit" id="entryUnit">mg/dL</div>
       </div>
-      <div class="entry-unit" id="entryUnit">mg/dL</div>
+      <div class="live" id="entryLive" aria-live="polite"></div>
+      <div class="field">
+        <span class="lab" id="momLab">¿Cuándo te mediste?</span>
+        <div class="chips" id="momentChips" role="group" aria-labelledby="momLab"></div>
+      </div>
+      <div class="field">
+        <span class="lab" id="tagLab">¿Algo que quieras recordar? <span class="muted small" style="font-weight:400">(opcional)</span></span>
+        <div class="chips" id="tagChips" role="group" aria-labelledby="tagLab"></div>
+      </div>
     </div>
-    <div class="live" id="entryLive" aria-live="polite"></div>
-    <div class="field">
-      <span class="lab" id="momLab">¿Cuándo te mediste?</span>
-      <div class="chips" id="momentChips" role="group" aria-labelledby="momLab"></div>
+    <div class="stack" data-panel="c" hidden>
+      <div class="field">
+        <span class="lab" id="mealLab">¿Qué comida es?</span>
+        <div class="chips" id="mealChips" role="group" aria-labelledby="mealLab"></div>
+      </div>
+      <div>
+        <label for="mealCarbs" class="muted small" style="display:block;text-align:center;margin-bottom:8px;font-weight:700">Carbohidratos (opcional)</label>
+        <div class="big-entry">
+          <button type="button" class="step" data-cstep="-5" aria-label="Restar 5 gramos">−</button>
+          <input id="mealCarbs" type="number" inputmode="decimal" step="any" placeholder="0" autocomplete="off">
+          <button type="button" class="step" data-cstep="5" aria-label="Sumar 5 gramos">+</button>
+        </div>
+        <div class="entry-unit">gramos</div>
+      </div>
+      <div class="field">
+        <span class="lab" id="pickLab">Suma porciones <span class="muted small" style="font-weight:400">(aproximado)</span></span>
+        <div class="chips sm" id="carbPicks" role="group" aria-labelledby="pickLab"></div>
+        <span class="hint">¿No sabes cuántos? Déjalo vacío. Hay una guía en Aprende.</span>
+      </div>
+      <div class="switch">
+        <div><div class="lab" style="font-weight:700" id="r2Lab">Recordarme medir en 2 horas</div><div class="hint muted small">Para ver cuánto te sube con esta comida.</div></div>
+        <button type="button" class="toggle" id="remind2h" role="switch" aria-checked="true" aria-labelledby="r2Lab"></button>
+      </div>
     </div>
-    <div class="field">
-      <span class="lab" id="tagLab">¿Algo que quieras recordar? <span class="muted small" style="font-weight:400">(opcional)</span></span>
-      <div class="chips" id="tagChips" role="group" aria-labelledby="tagLab"></div>
+    <div class="stack" data-panel="m" hidden>
+      <div class="field">
+        <span class="lab" id="medLab">¿Qué te tomaste o te pusiste?</span>
+        <div class="chips" id="medChips" role="group" aria-labelledby="medLab"></div>
+        <a class="hint" href="#medicinas" id="medSetupLink">Guarda tus medicinas en Ajustes para registrarlas con un toque →</a>
+      </div>
+      <div class="stack" id="medOther">
+        <div class="field"><label for="doseName">Nombre</label><input class="input" id="doseName" type="text" maxlength="60" placeholder="Ej. Metformina, insulina glargina"></div>
+        <div class="field">
+          <span class="lab" id="dkLab">Tipo</span>
+          <div class="seg seg3" id="doseKind" role="group" aria-labelledby="dkLab"></div>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label for="doseAmount">Dosis</label><input class="input" id="doseAmount" type="number" inputmode="decimal" step="any" placeholder="Ej. 850"></div>
+        <div class="field"><label for="doseUnit">Unidad</label><input class="input" id="doseUnit" type="text" maxlength="20" placeholder="mg, unidades…"></div>
+      </div>
     </div>
     <div class="grid2">
       <div class="field"><label for="entryTime">Fecha y hora</label><input class="input" id="entryTime" type="datetime-local"></div>
-      <div class="field"><label for="entryNote">Nota (opcional)</label><input class="input" id="entryNote" type="text" maxlength="120" placeholder="Ej. cené tarde, caminé"></div>
+      <div class="field"><label for="entryNote" id="entryNoteLab">Nota (opcional)</label><input class="input" id="entryNote" type="text" maxlength="120" placeholder="Ej. cené tarde, caminé"></div>
     </div>
     <p class="err" id="entryErr" hidden></p>
     <button class="btn btn-primary" type="submit" id="entrySubmit">Guardar</button>
-    <button class="btn btn-danger btn-sm" type="button" id="entryDelete" hidden>Borrar esta medición</button>
+    <button class="btn btn-danger btn-sm" type="button" id="entryDelete" hidden>Borrar</button>
   </form>
 </div>
 
