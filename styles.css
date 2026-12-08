@@ -83,7 +83,8 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
 /* Tiempo en rango */
 .tir{display:flex;height:22px;border-radius:999px;overflow:hidden;background:var(--line)}
 .tir i{display:block;height:100%}
-.tir-legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:6px 12px;margin-top:12px;font-size:.85rem}
+.tir-legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px 14px;margin-top:12px;font-size:.85rem}
+.tir-legend span{white-space:nowrap}
 .tir-legend div{display:flex;align-items:center;gap:6px}
 .tir-legend b{font-variant-numeric:tabular-nums;margin-left:auto}
 
@@ -216,6 +217,41 @@ details.learn.urgent .tip-ico{background:var(--low-soft);color:var(--low)}
 .copy-box{background:var(--bg);border:1.5px dashed var(--line);border-radius:14px;padding:12px 14px;white-space:pre-wrap;font-size:.9rem;overflow-wrap:anywhere}
 .disclaimer{font-size:.78rem;color:var(--muted);text-align:center;margin:4px 8px 0}
 @media (prefers-reduced-motion: reduce){*{transition:none !important;scroll-behavior:auto !important}}
+
+/* Comidas, medicinas y pendientes */
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quick .btn{min-height:52px}
+.quick .btn-sm{min-height:44px}
+.progress{height:8px;border-radius:999px;background:var(--line);overflow:hidden;margin:-2px 0 6px}
+.progress i{display:block;height:100%;background:var(--ok);border-radius:999px;transition:width .3s}
+.ptime{width:62px;text-align:center;font-family:var(--font-display);font-weight:800;font-size:.95rem;font-variant-numeric:tabular-nums;color:var(--muted);line-height:1.15}
+.prow.done .what{text-decoration:line-through;color:var(--muted)}
+.prow.due .ptime,.prow.late .ptime{color:var(--ink)}
+.prow.due .pst{color:var(--high)}
+.prow.late .pst,.prow.urgent .pst{color:var(--low)}
+.prow.urgent .ptime{color:var(--low)}
+.check{width:44px;height:44px;display:grid;place-items:center;color:var(--ok)}
+.btn-ok{background:var(--ok);color:var(--surface)}
+.btn-ok:hover{filter:brightness(1.06)}
+.badge.meal{background:var(--accent-soft);color:var(--accent)}
+.badge.dose{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.badge.dose.ins{background:color-mix(in srgb, var(--vlow) 12%, var(--surface));color:var(--vlow);border-color:transparent}
+.badge svg{display:block;margin:0 auto}
+.hero-timer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--surface);border-radius:14px;padding:10px 12px;font-weight:700}
+.insights{display:grid}
+.insight{display:grid;gap:2px;padding:12px 0;border-top:1px solid var(--line)}
+.insight:first-child{border-top:0;padding-top:0}
+.insight .il{font-weight:700}
+.insight .iv{font-family:var(--font-display);font-weight:800;font-size:1.6rem;font-variant-numeric:tabular-nums;line-height:1.1}
+.insight .iv small{font-size:.8rem;font-weight:600;color:var(--muted);margin-left:3px}
+.insight .iv.warn{color:var(--high)}
+.medform{background:var(--bg);border-radius:16px;padding:14px;border:1.5px solid var(--line)}
+.medform h3{font-family:var(--font-display);font-weight:600;font-size:1.05rem}
+.medform .input{background:var(--surface)}
+.sw.mk-meal{width:0;height:0;border-radius:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:11px solid var(--accent);opacity:.75}
+.sw.mk-dose{width:9px;height:9px;border-radius:1px;background:var(--vlow);transform:rotate(45deg);opacity:.75;margin:0 2px}
+#entryType{margin-top:-4px}
+a.hint{color:var(--accent);font-weight:700;text-decoration:none}
 
 /* Reporte imprimible */
 #report{display:none}
